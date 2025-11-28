@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>致最重要的你</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Serif SC', serif;
+      background-color: #fdfdfd;
+      overflow-x: hidden;
+    }
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    /* 音乐按钮 */
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(145deg, #fffaf5, #ffe6dc);
+      border: none;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      font-size: 22px;
+      color: #FF8F5E;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    .music-btn:hover {
+      transform: rotate(10deg) scale(1.1);
+      background: linear-gradient(145deg, #ffe6dc, #fffaf5);
+    }
+    /* 卡片玻璃效果 */
+    .card {
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 18px;
+      padding: 40px;
+      max-width: 720px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .card p {
+      font-size: 18px;
+      color: #444;
+      line-height: 1.9;
+      white-space: pre-line;
+    }
+    /* 背景 */
+    .screen1 { background: linear-gradient(180deg, #FFE6E9 0%, #FFF8F0 100%); }
+    .screen1 h1 { font-size: 50px; color: #333; margin-bottom: 12px; letter-spacing: 2px; }
+    .screen1 p { font-size: 20px; color: #666; }
+    .screen3 { background: linear-gradient(180deg, #D7EFFE 0%, #FFFFFF 100%); }
+    .screen4 {
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: white; text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+    /* 按钮 */
+    .btn {
+      margin-top: 20px;
+      padding: 14px 36px;
+      background: linear-gradient(135deg, #FFB39A, #FF8F5E);
+      border: none;
+      border-radius: 30px;
+      color: white;
+      font-size: 17px;
+      cursor: pointer; letter-spacing: 1px;
+      box-shadow: 0 6px 18px rgba(255,143,94,0.3);
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background: linear-gradient(135deg, #FF8F5E, #FFB39A);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(255,143,94,0.4);
+    }
+    /* 联系弹窗 */
+    #contactModal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+    #contactModal .modal-content {
+      background-color: white;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      width: 300px;
+    }
+    #contactModal img {
+      width: 200px;
+      height: 200px;
+      border-radius: 8px;
+      border: 1px solid #eee;
+    }
+    #contactModal a {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 8px 18px;
+      background: linear-gradient(135deg, #FFB39A, #FF8F5E);
+      color: #fff;
+      border-radius: 20px;
+      text-decoration: none;
+    }
+    #contactModal button {
+      padding: 8px 16px;
+      background-color: #ccc;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    /* 樱花样式 */
+    .sakura-petal {
+      position: fixed;
+      top: -50px;
+      z-index: 9999;
+      pointer-events: none;
+      will-change: transform;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <button class="music-btn" id="musicBtn" title="播放音乐">🎵</button>
+  <audio id="bgMusic" loop>
+    <source src="1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 第一屏 -->
+  <section class="screen1" data-aos="fade-up">
+    <h1>对不起，尊敬的朋友</h1>
+    <p>这一页，是我用心为你准备的真诚道歉。<br>希望它能传递我的心声，让你知道我有多在意你。</p>
+  </section>
+
+  <!-- 第二屏 -->
+  <section class="screen2" data-aos="fade-right">
+    <div class="card">
+      <p>那天发生的事，我一直在反思。
+我的言语和举动让你受到了伤害，
+我知道这让你很失望，也给你带来了不必要的烦恼。
+
+我本该更理解你的感受，
+更用心去倾听你，而不是忽略你的情绪。
+这是我的错，我真心向你道歉。</p>
+    </div>
+  </section>
+
+  <!-- 第三屏 -->
+  <section class="screen3" data-aos="fade-left">
+    <div class="card">
+      <p>你在我生活中有着极其重要的地位。
+我不想因为一时的疏忽，失去我们之间的温暖和信任。
+
+从现在开始，我会更加体贴和在意你，
+不再让类似的事情发生。
+我会用行动，而不仅仅是言语，来证明我的改变。</p>
+    </div>
+  </section>
+
+  <!-- 第四屏 -->
+  <section class="screen4" data-aos="fade-up">
+    <h2>无论你是否能立刻原谅我，我都会尊重你的感受</h2>
+    <p>我真心希望有一天，我们能再次在笑声和温暖中相遇，
+像从前那样自在地聊着梦想和生活。</p>
+    <button class="btn" onclick="showContact(); sakuraRain()">联系我</button>
+  </section>
+
+  <!-- 联系弹窗 -->
+  <div id="contactModal">
+    <div class="modal-content">
+      <h3>联系我</h3>
+      <p> 微信扫码添加</p>
+      <img src="1.png" alt="微信二维码">
+      <p style="margin-top:10px;">邮箱联系</p>
+      <a href="mailto:2440651279@qq.com">发送邮件</a>
+      <br>
+      <button onclick="closeContactModal()">关闭</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, easing: 'ease-out-cubic' });
+    const musicBtn = document.getElementById('musicBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    let isPlaying = false;
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        musicBtn.textContent = '🎵';
+        musicBtn.title = '播放音乐';
+      } else {
+        bgMusic.play();
+        isPlaying = true;
+        musicBtn.textContent = '⏸';
+        musicBtn.title = '暂停音乐';
+      }
+    });
+    function showContact() {
+      document.getElementById('contactModal').style.display = 'flex';
+    }
+    function closeContactModal() {
+      document.getElementById('contactModal').style.display = 'none';
+    }
+
+    // 樱花效果（使用 2.png）
+    const sakuraImages = ['2.png'];
+
+    function createPetal() {
+      const petal = document.createElement('img');
+      petal.classList.add('sakura-petal');
+      petal.src = sakuraImages[0];
+      petal.style.left = Math.random() * window.innerWidth + 'px';
+      petal.style.width = 15 + Math.random() * 20 + 'px';
+      petal.style.opacity = 0.7 + Math.random() * 0.3;
+      document.body.appendChild(petal);
+
+      const fallDuration = 8000 + Math.random() * 5000;
+      const horizontalDistance = Math.random() * 100 - 50;
+      const rotateDirection = Math.random() > 0.5 ? 1 : -1;
+      const rotateAmount = 200 + Math.random() * 200;
+
+      petal.animate([
+        { transform: `translate(0, 0) rotate(0deg)` },
+        { transform: `translate(${horizontalDistance}px, ${window.innerHeight + 50}px) rotate(${rotateDirection * rotateAmount}deg)` }
+      ], {
+        duration: fallDuration,
+        iterations: 1,
+        easing: 'linear'
+      });
+
+      setTimeout(() => {
+        petal.remove();
+      }, fallDuration);
+    }
+
+    // 持续少量飘落
+    setInterval(createPetal, 500);
+
+    // 点击按钮触发樱花雨
+    function sakuraRain() {
+      let count = 0;
+      const intenseInterval = setInterval(() => {
+        for (let i = 0; i < 5; i++) createPetal();
+        count++;
+        if (count > 20) clearInterval(intenseInterval); // 持续一段时间后停止
+      }, 100);
+    }
+  </script>
+</body>
+</html>

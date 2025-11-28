@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>进入页面</title>
+  <style>
+    body {
+      font-family: 'Microsoft YaHei', sans-serif;
+      background-color: #FFF3E0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    input {
+      padding: 8px;
+      width: 80%;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      padding: 8px 16px;
+      background-color: #FF8F5E;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #FF6F3E;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>请输入访问密码</h2>
+    <input type="password" id="pwd" placeholder="输入密码">
+    <br>
+    <button onclick="checkPassword()">进入</button>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const pwd = document.getElementById('pwd').value;
+      const correctPwd = "050919"; // 设置你的密码
+      if (pwd === correctPwd) {
+        window.location.href = "main.html";
+      } else {
+        alert("密码错误，请再试一次~");
+      }
+    }
+  </script>
+</body>
+</html>
